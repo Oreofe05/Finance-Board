@@ -3,41 +3,45 @@ import { Outlet } from "react-router-dom";
 import Sidebar from "./Sidebar";
 import Header from "./Header";
 import MobileNav from "./MobileNav";
+import MobileDrawer from "./MobileDrawer";
 
 import useSidebar from "../../hooks/useSidebar";
 
 const DashboardLayout = () => {
   const {
     collapsed,
+    mobileOpen,
     toggleSidebar,
     toggleMobile,
+    closeMobile,
   } = useSidebar();
 
   return (
-    <div className="min-h-screen bg-[#09090B] text-white flex">
-
-      <Sidebar
-        collapsed={collapsed}
-        toggleSidebar={toggleSidebar}
+    <>
+      <MobileDrawer
+        open={mobileOpen}
+        close={closeMobile}
       />
 
-      <div className="flex-1 flex flex-col">
-
-        <Header
-          toggleMobile={toggleMobile}
+      <div className="min-h-screen flex bg-[#111113] text-white">
+        <Sidebar
+          collapsed={collapsed}
+          toggleSidebar={toggleSidebar}
         />
 
-        <main className="flex-1 p-6 pb-24 lg:pb-6">
+        <div className="flex-1 flex flex-col">
+          <Header
+            toggleMobile={toggleMobile}
+          />
 
-          <Outlet />
+          <main className="flex-1 p-6 lg:p-8 pb-24 lg:pb-8 overflow-y-auto">
+            <Outlet />
+          </main>
 
-        </main>
-
-        <MobileNav />
-
+          <MobileNav />
+        </div>
       </div>
-
-    </div>
+    </>
   );
 };
 

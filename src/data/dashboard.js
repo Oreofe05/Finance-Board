@@ -1,0 +1,38 @@
+export const metrics = [
+  {
+    id: 1,
+    short: "MRR",
+    title: "Monthly Recurring Revenue",
+    value: "$248,750",
+    change: "+12.4%",
+    positive: true,
+    color: "emerald",
+  },
+  {
+    id: 2,
+    short: "LTV",
+    title: "Customer Lifetime Value",
+    value: "$18,420",
+    change: "+8.6%",
+    positive: true,
+    color: "purple",
+  },
+  {
+    id: 3,
+    short: "Churn",
+    title: "Customer Churn",
+    value: "2.14%",
+    change: "-0.8%",
+    positive: true,
+    color: "cyan",
+  },
+  {
+    id: 4,
+    short: "Burn",
+    title: "Monthly Burn Rate",
+    value: "$81,400",
+    change: "+5.2%",
+    positive: false,
+    color: "rose",
+  },
+];
